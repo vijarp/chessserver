@@ -1,0 +1,237 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Colors */
+  --bg-primary: #161512;
+  --bg-secondary: #262421;
+  --bg-tertiary: #363431;
+  --border-color: #403e3b;
+  --text-primary: #bababa;
+  --text-bright: #ffffff;
+  --text-muted: #787570;
+  
+  --accent: #2c8cf4;
+  --accent-hover: #4ea2ff;
+  --success: #629924;
+  --success-hover: #7dbf32;
+  --danger: #b23a3a;
+  --danger-hover: #d14f4f;
+  --warning: #bf811d;
+
+  /* Chess Board Colors (Lichess Wood Theme) */
+  --board-light: #f0d9b5;
+  --board-dark: #b58863;
+  --board-last-move: rgba(155, 199, 0, 0.41);
+  --board-selected: rgba(20, 85, 30, 0.5);
+  --board-valid-move: rgba(0, 0, 0, 0.15);
+  --board-valid-capture: rgba(212, 107, 107, 0.3);
+  --board-check: radial-gradient(circle, rgba(255,0,0,1) 0%, rgba(255,0,0,0) 80%);
+
+  /* Layout and Font */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulseCheck {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reset #root created by Vite */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-inline: none;
+  text-align: left;
+}
+
+/* Button & UI styling */
+button, input, select {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--text-bright);
+}
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-bright);
+  border-color: var(--border-color);
+}
+.btn-secondary:hover {
+  background-color: #464441;
+}
+
+.btn-success {
+  background-color: var(--success);
+  color: var(--text-bright);
+}
+.btn-success:hover {
+  background-color: var(--success-hover);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: var(--text-bright);
+}
+.btn-danger:hover {
+  background-color: var(--danger-hover);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Card layout */
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-tertiary);
+}
+
+/* Coordinates overlay */
+.coordinate {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
+}
+
+.coordinate.file {
+  bottom: 2px;
+  right: 4px;
+}
+
+.coordinate.rank {
+  top: 2px;
+  left: 4px;
+}
+
+/* Highlights for pieces drag/drop */
+.square-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.square-highlight.last-move {
+  background-color: var(--board-last-move);
+}
+
+.square-highlight.selected {
+  background-color: var(--board-selected);
+}
+
+.square-highlight.valid-move::after {
+  content: '';
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  background-color: var(--board-valid-move);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.square-highlight.valid-capture {
+  box-sizing: border-box;
+  border: 5px solid var(--board-valid-capture);
+  border-radius: 50%;
+}
+
+.square-highlight.check {
+  background: var(--board-check);
+  animation: pulseCheck 1.5s infinite;
+}
